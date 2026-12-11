@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rikash Seetaram's AI architecture and business automation portfolio.">
+<title>Rikash Seetaram | AI Architect &amp; Business Automation</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="./"><b>RS</b> Rikash Seetaram</a><nav aria-label="Projects"><a href="#operations">Operations</a><a href="#chief">Chief of Staff</a><a href="#sales">Sales</a></nav></header>
+<main>
+<section class="hero">
+<p class="eyebrow">RIKASH SEETARAM</p>
+<h1>AI Architect &amp;<br> Business Automation</h1>
+<p>Three prototypes for a fictional Dallas service business. See how a small team can qualify leads, catch mistakes before customers see them, and give the owner a clear daily update.</p>
+<a class="button" href="#operations">Try the approval workflow</a>
+</section>
+<section class="project" id="operations">
+<p class="eyebrow">INTERACTIVE SIMULATION · FICTIONAL DATA</p>
+<h2>AI Operations Command Centre</h2>
+<p>Oversee five simulated agents and review their outputs before release. Start with the follow-up containing an incorrect price.</p>
+<div class="metrics"><div><strong>5</strong> Agents</div><div><strong id="pending">4</strong> Awaiting review</div><div><strong id="approved">0</strong> Approved</div></div>
+<details><summary>Agent roster and prompt configuration</summary>
+<ul><li>Lead intake — apply the sales rubric to verified intake fields.</li><li>Sales follow-up — quote only approved catalogue prices.</li><li>Call notes — extract only commitments grounded in the transcript.</li><li>Marketing — substantiate claims against the approved brief.</li><li>Owner reporting — count current queue decisions and surface blockers.</li></ul>
+<label for="rule">Sales agent instruction for the next simulated run</label>
+<textarea id="rule" rows="2">Quote only the approved price. If missing, route for review.</textarea>
+<button id="rerun">Run sample with instruction</button><p id="runStatus" role="status"></p>
+</details>
+<div class="workspace">
+<div>
+<label for="queue">Review queue</label><select id="queue"></select>
+<p class="evidence" id="evidence"></p>
+<label for="draft">Output draft</label><textarea id="draft" rows="5"></textarea>
+<div class="actions"><button id="approve">Approve output</button><button class="secondary" id="reject">Reject output</button><button class="secondary" id="reset">Reset demo</button></div>
+<p id="decision" role="status"></p>
+</div>
+<aside><h3>Owner update</h3><p id="report" aria-live="polite"></p><h3>Correction history</h3><ol id="audit"></ol></aside>
+</div>
+<details><summary>Estimate time savings</summary><div class="actions">
+<label>Tasks per week <input id="volume" type="number" min="0" value="40"></label>
+<label>Manual minutes per task <input id="manual" type="number" min="0" value="12"></label>
+<label>Review minutes per task <input id="review" type="number" min="0" value="5"></label></div>
+<p id="roi" aria-live="polite"></p><p>Illustrative estimate using your inputs. Excludes setup and maintenance.</p></details>
+</section>
+<section class="project" id="chief">
+<p class="eyebrow">RULE-BASED PREVIEW · LIVE AI VIA CHATGPT PROMPT</p>
+<h2>AI Chief of Staff</h2>
+<p>Turn operating notes into priorities, a suggested automation, and a short update an owner can act on.</p>
+<div class="workspace"><div><label for="scenario">Choose a fictional operating brief</label>
+<select id="scenario"><option value="backlog">Missed follow-ups</option><option value="conflict">Conflicting queue counts</option><option value="price">Unapproved price</option></select>
+<p class="evidence" id="brief"></p>
+<div class="actions"><button id="analyze">Generate sample update</button><button class="secondary" id="copy">Copy ChatGPT prompt</button></div>
+<p id="copyStatus" role="status"></p>
+<details><summary>View prompt and run it in ChatGPT</summary><label for="prompt">Instructions and selected brief</label><textarea id="prompt" rows="9" readonly></textarea><p>Paste the prompt into a fresh ChatGPT chat for a live model response. The preview uses prepared responses.</p><a href="https://chatgpt.com/">Open ChatGPT</a></details>
+</div><aside><h3>Draft owner brief</h3><p id="chiefResult" class="preserve" role="status">Select a brief and generate a sample update.</p></aside></div>
+</section>
+<section class="project" id="sales">
+<p class="eyebrow">INTERACTIVE SIMULATION · FICTIONAL DATA</p>
+<h2>AI Sales Automation</h2>
+<p>Score incoming leads, generate a follow-up using verified intake fields, and route it for human approval.</p>
+<div class="workspace"><div>
+<label for="lead">Choose a sample lead</label><select id="lead"></select>
+<p id="leadFacts" class="evidence"></p>
+<button id="qualify">Qualify and draft</button>
+</div><aside><h3>Sales review</h3><p id="score" role="status">Choose a lead to score.</p>
+<label for="salesDraft">Draft follow-up</label><textarea id="salesDraft" rows="5" disabled></textarea>
+<div class="actions"><button id="salesApprove" disabled>Approve draft</button><button id="salesReject" class="secondary" disabled>Reject draft</button></div>
+<p id="salesState" role="status"></p></aside></div>
+<details><summary>Scoring rubric</summary><p>In service area +40. Budget confirmed +30. Needs service within seven days +30. A score of 70 or more is priority. Out-of-area or missing service-area information overrides the score and holds the draft for verification.</p></details>
+</section>
+</main>
+<footer>Rikash Seetaram · Portfolio prototypes · All business records are fictional. Approvals stay in the browser and never send messages.</footer>
+</body>
+</html>
